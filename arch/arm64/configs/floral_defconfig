@@ -236,17 +236,12 @@ CONFIG_NET_SCH_MULTIQ=y
 CONFIG_NET_SCH_TBF=y
 CONFIG_NET_SCH_NETEM=y
 CONFIG_NET_SCH_FQ_CODEL=y
-# BBR pacing test: retain fq_codel support, use fq for pacing-capable qdiscs.
+# fq stays available for BBR A/B tests; it is not the default qdisc.
 CONFIG_NET_SCH_FQ=y
-CONFIG_NET_SCH_DEFAULT=y
-CONFIG_DEFAULT_FQ=y
-CONFIG_DEFAULT_NET_SCH="fq"
-# Keep Cubic selectable as an explicit fallback for cellular/Wi-Fi A/B tests.
+# Cubic is the default; BBR stays selectable for cellular/Wi-Fi A/B tests.
 CONFIG_TCP_CONG_ADVANCED=y
 CONFIG_TCP_CONG_CUBIC=y
 CONFIG_TCP_CONG_BBR=y
-CONFIG_DEFAULT_BBR=y
-CONFIG_DEFAULT_TCP_CONG="bbr"
 CONFIG_NET_SCH_PIE=y
 CONFIG_NET_SCH_INGRESS=y
 CONFIG_NET_CLS_FW=y
